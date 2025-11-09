@@ -1,0 +1,188 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width,initial-scale=1" />
+  <title>Project Synopsis Generator</title>
+  <link rel="stylesheet" href="style.css" />
+</head>
+<body>
+  <div class="app">
+    <header class="topbar">
+      <h1>Project Synopsis Generator</h1>
+      <p class="hint">Form bharo — preview bana ke print kar lo (PDF/save).</p>
+    </header>
+
+    <main class="main">
+      <!-- LEFT: Form -->
+      <section class="form-panel">
+        <h2>Fill Project Details</h2>
+
+        <label>Project Title
+          <input id="title" placeholder="Short & meaningful title (max 15-20 words)"/>
+        </label>
+
+        <label>Student Name(s) & Roll No.
+          <input id="students" placeholder="Name1 - Roll, Name2 - Roll ..."/>
+        </label>
+
+        <label>Course / Department
+          <input id="course" placeholder="B.Tech - CSE"/>
+        </label>
+
+        <label>College / University
+          <input id="college" placeholder="Your College / University"/>
+        </label>
+
+        <label>Guide / Supervisor
+          <input id="guide" placeholder="Guide Name"/>
+        </label>
+
+        <label>Date
+          <input id="date" type="date"/>
+        </label>
+
+        <hr>
+
+        <label>Introduction / Background
+          <textarea id="intro" rows="4" placeholder="Background, importance, current scenario..."></textarea>
+        </label>
+
+        <label>Problem Statement
+          <textarea id="problem" rows="3" placeholder="What exact problem are you solving?"></textarea>
+        </label>
+
+        <label>Objectives (one per line)
+          <textarea id="objectives" rows="4" placeholder="To design..., To implement..., To evaluate..."></textarea>
+        </label>
+
+        <label>Scope (what is covered / not covered)
+          <textarea id="scope" rows="3" placeholder="Scope & limitations"></textarea>
+        </label>
+
+        <label>Literature Review (2-3 refs)
+          <textarea id="literature" rows="3" placeholder="Ref1; Ref2; Ref3"></textarea>
+        </label>
+
+        <label>Methodology / Proposed System (tools, architecture)
+          <textarea id="method" rows="4" placeholder="Block diagram steps, tools & tech (eg. React, Node, MySQL)"></textarea>
+        </label>
+
+        <label>Modules of the Project (comma separated)
+          <input id="modules" placeholder="Login, Dashboard, Admin Panel, Reports"/>
+        </label>
+
+        <label>Expected Outcome
+          <textarea id="outcome" rows="3" placeholder="What will be delivered? Benefits?"></textarea>
+        </label>
+
+        <label>Hardware & Software Requirements
+          <textarea id="req" rows="2" placeholder="Software: ..., Hardware: ..."></textarea>
+        </label>
+
+        <label>Future Scope
+          <textarea id="future" rows="2" placeholder="How to extend/improve in future"></textarea>
+        </label>
+
+        <label>References
+          <textarea id="refs" rows="2" placeholder="Books, papers, websites (APA/IEEE)"></textarea>
+        </label>
+
+        <div class="form-actions">
+          <button id="generate">Generate Preview</button>
+          <button id="clear">Clear Form</button>
+        </div>
+      </section>
+
+      <!-- RIGHT: Preview -->
+      <section class="preview-panel">
+        <div class="preview-toolbar">
+          <button id="printBtn">🖨️ Print / Save PDF</button>
+          <button id="downloadBtn">⬇️ Download .txt</button>
+        </div>
+
+        <article id="preview" class="synopsis">
+          <!-- Title Page -->
+          <div class="title-page" id="titlePage">
+            <h2 id="p_title">Project Title Here</h2>
+            <p id="p_students">Student Name(s) - Roll No(s)</p>
+            <p id="p_course">Course / Department</p>
+            <p id="p_college">College / University</p>
+            <p id="p_guide">Guide / Supervisor</p>
+            <p id="p_date">Date</p>
+          </div>
+
+          <hr/>
+
+          <section>
+            <h3>1. Title of the Project</h3>
+            <p id="s_title">...</p>
+          </section>
+
+          <section>
+            <h3>2. Introduction</h3>
+            <p id="s_intro">...</p>
+          </section>
+
+          <section>
+            <h3>3. Problem Statement</h3>
+            <p id="s_problem">...</p>
+          </section>
+
+          <section>
+            <h3>4. Objectives</h3>
+            <ul id="s_objectives"></ul>
+          </section>
+
+          <section>
+            <h3>5. Scope of the Project</h3>
+            <p id="s_scope">...</p>
+          </section>
+
+          <section>
+            <h3>6. Literature Review</h3>
+            <p id="s_literature">...</p>
+          </section>
+
+          <section>
+            <h3>7. Methodology / Proposed System</h3>
+            <p id="s_method">...</p>
+            <div id="s_tools" class="tools"></div>
+          </section>
+
+          <section>
+            <h3>8. Modules of the Project</h3>
+            <ul id="s_modules"></ul>
+          </section>
+
+          <section>
+            <h3>9. Expected Outcome</h3>
+            <p id="s_outcome">...</p>
+          </section>
+
+          <section>
+            <h3>10. Hardware & Software Requirements</h3>
+            <p id="s_req">...</p>
+          </section>
+
+          <section>
+            <h3>11. Future Scope</h3>
+            <p id="s_future">...</p>
+          </section>
+
+          <section>
+            <h3>12. References</h3>
+            <p id="s_refs">...</p>
+          </section>
+
+          <footer class="syn-footer">
+            <p>Prepared as per institute guidelines. (Format: Title page, introduction, problem, objectives, scope, methodology, modules, outcome, req., future scope, references)</p>
+          </footer>
+        </article>
+      </section>
+    </main>
+  </div>
+
+  <script src="script.js"></script>
+</body>
+</html>

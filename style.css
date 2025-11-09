@@ -1,0 +1,48 @@
+/* Basic styling for form + preview */
+:root{
+  --bg:#f5f7fb; --card:#fff; --accent:#2563eb; --text:#0f172a; --muted:#6b7280;
+}
+*{box-sizing:border-box}
+body{margin:0;font-family:Inter, Roboto, Arial, sans-serif;background:var(--bg);color:var(--text)}
+.app{max-width:1200px;margin:18px auto;padding:10px}
+.topbar{background:linear-gradient(90deg,#fff,#f3f8ff);padding:18px;border-radius:10px;border:1px solid #e6eef8}
+.topbar h1{margin:0;font-size:22px;color:var(--accent)}
+.topbar .hint{margin-top:6px;color:var(--muted)}
+
+.main{display:grid;grid-template-columns:420px 1fr;gap:14px;margin-top:14px}
+.form-panel{background:var(--card);padding:14px;border-radius:10px;border:1px solid #e6eef8;overflow:auto;max-height:78vh}
+.form-panel h2{margin:0 0 10px 0;color:var(--accent)}
+.form-panel label{display:block;margin-bottom:10px;font-size:14px}
+.form-panel input, .form-panel textarea, .form-panel select{
+  width:100%;padding:8px;border-radius:8px;border:1px solid #dbeafe;background:#fcfeff;outline:none;font-size:14px
+}
+.form-actions{display:flex;gap:10px;justify-content:flex-start;margin-top:8px}
+.form-actions button{padding:10px 12px;border-radius:8px;border:none;background:var(--accent);color:#fff;cursor:pointer}
+
+.preview-panel{background:var(--card);padding:12px;border-radius:10px;border:1px solid #e6eef8;overflow:auto;max-height:84vh}
+.preview-toolbar{display:flex;gap:8px;justify-content:flex-end;margin-bottom:10px}
+.preview-toolbar button{padding:8px 10px;border-radius:8px;border:1px solid #dbeafe;background:#fff;cursor:pointer}
+
+.synopsis{background:#fff;padding:18px;border-radius:8px;border:1px solid #eef2ff}
+.title-page{text-align:center;margin-bottom:12px}
+.title-page h2{margin:6px 0;color:var(--accent)}
+.title-page p{margin:4px 0;color:var(--muted)}
+.synopsis h3{color:var(--accent);margin-top:12px;margin-bottom:6px}
+.synopsis p{margin:6px 0;color:#111827}
+.syn-footer{margin-top:14px;padding-top:8px;border-top:1px dashed #eef2ff;color:var(--muted);font-size:13px}
+
+/* tools badges */
+.tools{margin-top:8px}
+.tools span{display:inline-block;background:#eef2ff;color:var(--accent);padding:6px 8px;border-radius:8px;margin-right:6px;font-size:13px}
+
+/* responsive */
+@media (max-width:1000px){
+  .main{grid-template-columns:1fr}
+  .preview-panel{order:1}
+  .form-panel{order:2}
+}
+@media print{
+  body *{visibility:hidden}
+  .synopsis, .synopsis *{visibility:visible}
+  .synopsis{position:fixed;left:0;top:0;width:100%;height:100%;padding:20px;box-shadow:none}
+}
